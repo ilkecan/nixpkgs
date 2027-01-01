@@ -84,7 +84,8 @@ lib.extendMkDerivation {
         in
         {
           PKG_CONFIG_ALLOW_CROSS = if stdenv.buildPlatform != stdenv.hostPlatform then 1 else 0;
-          ${if logLevel != "" then "RUST_LOG" else null} = logLevel;
+          ${if logLevel != "" then "RUST_LOG" else null} =
+            lib.warn "buildRustPackage: `logLevel` is deprecated, set `env.RUST_LOG` instead" logLevel;
           # Prevent shadowing *_RUSTFLAGS environment variables
           ${if args ? RUSTFLAGS || isDarwinDebug then "RUSTFLAGS" else null} =
             lib.optionalString isDarwinDebug "-C split-debuginfo=packed "
